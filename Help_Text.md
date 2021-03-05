@@ -62,4 +62,3 @@ In addition to this, you can hide the verb from the reference using `HiddenAttri
 # Localization
 
 If you want to change the text used when displaying help, then you need to provide your own `IHelpTextProvider` service via you own `IServiceProvider`.  
-As for `DescriptionAttribute` and `HelpTextAttribute` you need sub-class them into you own implementation and use this class to mark types/method/parameters.
