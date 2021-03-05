@@ -1,6 +1,6 @@
 Help text
 ============
-`CommandLine' provides automatic help text generation feature. If application is called with `/?`, `-?`, `/h`, `-h`, `/help` or `--help` option, then the help text will be displayed.
+`CommandLine` provides automatic help text generation feature. If application is called with `/?`, `-?`, `/h`, `-h`, `/help` or `--help` option, then the help text will be displayed.
 
 The following application will be used for demonstration:
 ```csharp
@@ -27,6 +27,7 @@ Requesting help without specifying a verb displays a list of available verbs.
 
 ```console
 >myapp /?
+
   This test application. Type /? for help.
 
   Verbs:
@@ -39,6 +40,7 @@ Requesting help without specifying a verb displays a list of available verbs.
 If a verb is specified before of the request for help option, then detailed help for that verb will be displayed:
 ```console
 >myapp HELLO /?
+
     HELLO --name <TEXT>
 
     Says hello to specified 'name'.
