@@ -174,6 +174,29 @@ class AccountsApi
 }
 ```
 
+# Terminal interruption monitoring
+While running `CommandLine` monitors the attempt to stop or interrupt the application and provides access to this event through `CancellationToken`. You can inject this token via a parameter: 
+```csharp
+Task<int> LongTask(CancellationToken cancellation)
+{
+// ...
+}
+```
+
+# Verb execution context
+You can access the execution context of the verb by specifying a special parameter:
+```csharp
+int MyAwareTask(VerbExecutionContext context)
+{
+  // context.VerbSetBuilder
+  // context.Verb
+  // context.Arguments
+  // context.ServiceProvider
+  // context.Configuration
+  // context.Properties
+}
+```
+
 # Supported .NET types
 The following types are automatically bound and do not require additional configuration:  
 * Primitive types (int, byte, char ...)
