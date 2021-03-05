@@ -11,6 +11,7 @@ Welcome to the `CommandLine` wiki!
   * [Options binding](Binding#Options-binding)
   * [Values binding](Binding#Values-binding)
   * [Service resolution and DI](Binding#Service-resolution-and-DI)
+  * [Cancellation](Binding#Cancellation)
   * [Supported .NET types](Binding#Supported-NET-types)
 * [Sub-Verbs](Sub_Verbs)
 * [.NET Core hosting](NET_Core_Hosting)
