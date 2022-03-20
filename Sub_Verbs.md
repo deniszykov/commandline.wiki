@@ -17,8 +17,17 @@ The nested verb must be declared in a specific way. It must take one `ICommandLi
 ```csharp
 public static int Account(ICommandLineBuilder subVerbBuilder)
 {
-  return subVerbBuilder.Use<AccountApi>()
+  return subVerbBuilder
+    .Use<AccountApi>()
     .Run();
+}
+
+// async version of sub-verb
+public static Task<int> Account(ICommandLineBuilder subVerbBuilder, CancellationToken cancellationToken)
+{
+  return subVerbBuilder
+    .Use<AccountApi>()
+    .RunAsync(cancellationToken);
 }
 ```
 Where _AccountApi_ is class with list of sub-verbs of `Account` verb. 
