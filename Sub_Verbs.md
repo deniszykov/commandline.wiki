@@ -23,7 +23,7 @@ public static int Account(ICommandLineBuilder subVerbBuilder)
 }
 
 // async version of sub-verb
-public static Task<int> Account(ICommandLineBuilder subVerbBuilder, CancellationToken cancellationToken)
+public static Task<int> Report(ICommandLineBuilder subVerbBuilder, CancellationToken cancellationToken)
 {
   return subVerbBuilder
     .Use<AccountApi>()
