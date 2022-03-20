@@ -173,7 +173,7 @@ class AccountsApi
   }
 }
 ```
-
+# Cancellation
 # Terminal interruption monitoring
 While running `CommandLine` monitors the attempt to stop or interrupt the application and provides access to this event through `CancellationToken`. You can inject this token via a parameter: 
 ```csharp
