@@ -15,6 +15,7 @@ It has two nested verbs _Report_ and _Account_. You can create such an API using
 The nested verb must be declared in a specific way. It must take one `ICommandLineBuilder`parameter and use the following method body: 
 
 ```csharp
+// sync sub-verb
 public static int Account(ICommandLineBuilder subVerbBuilder)
 {
   return subVerbBuilder
@@ -22,7 +23,7 @@ public static int Account(ICommandLineBuilder subVerbBuilder)
     .Run();
 }
 
-// async version of sub-verb
+// async sub-verb
 public static Task<int> Report(ICommandLineBuilder subVerbBuilder, CancellationToken cancellationToken)
 {
   return subVerbBuilder
