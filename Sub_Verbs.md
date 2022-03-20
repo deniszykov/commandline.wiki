@@ -27,7 +27,7 @@ public static int Account(ICommandLineBuilder subVerbBuilder)
 public static Task<int> Report(ICommandLineBuilder subVerbBuilder, CancellationToken cancellationToken)
 {
   return subVerbBuilder
-    .Use<AccountApi>()
+    .Use<ReportApi>()
     .RunAsync(cancellationToken);
 }
 ```
