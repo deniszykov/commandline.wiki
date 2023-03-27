@@ -17,6 +17,7 @@ Verb or verbs must come before variants and meanings like this:
 ```console
 > myapp compress -f -x c:/myfile.txt
         ^------^
+          VERB
 ```
 
 # Sub-verbs
@@ -24,6 +25,10 @@ Verb or verbs must come before variants and meanings like this:
 Several verbs can follow each other to achieve more complex APIs:
 ```console
 > myapp disk scan --disk 1
+        ^--^
+        VERB ^--^
+           SUB-VERB
+
 ```
 
 # Options
@@ -32,14 +37,16 @@ An option is a named parameter that can be passed to a verb. In POSIX command li
 
 ```console
 > myapp --int-option 123
-        ^----------^
+        ^---------------^
+              OPTION
 ```
 
 In Windows command lines, you'll often see options represented like this:
 
 ```console
 > myapp /int-option 123
-        ^---------^
+        ^-------------^
+            OPTION
 ```
 Both syntaxes are valid for this library.
 
@@ -63,6 +70,8 @@ Short named options could be composed together without delimiter. Last one optio
 > myapp -dvw
 > myapp -dvw=123
 ```
+
+Use `AliasAttribute` on method's parameter to declare alias.
 
 ## Delimiters
 
