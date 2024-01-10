@@ -30,6 +30,7 @@ Several verbs can follow each other to achieve more complex APIs:
            SUB-VERB
 
 ```
+[More about sub-verbs](../Sub_Verbs)
 
 # Options
 
