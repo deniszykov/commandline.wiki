@@ -21,8 +21,8 @@ Options are bound to the corresponding method parameters by name.
 ```csharp
 int Hello(string name)
 {
-  Console.WriteLine("Hello " + name + "!");
-  return 0;
+    Console.WriteLine("Hello " + name + "!");
+    return 0;
 }
 ```
 
@@ -54,8 +54,8 @@ You can add array/list options to collect multiple values as shown below:
 ```csharp
 int Hello(string[] names)
 {
-  Console.WriteLine("Hello " + string.Join(", ", names) + "!");
-  return 0;
+    Console.WriteLine("Hello " + string.Join(", ", names) + "!");
+    return 0;
 }
 ```
 
@@ -72,8 +72,8 @@ By default option require value and cause error if none provided. You can make a
 ```csharp
 int Print(int myOptionalParam = 100)
 {
-  Console.WriteLine("myOptionalParam=" + myOptionalParam);
-  return 0;
+    Console.WriteLine("myOptionalParam=" + myOptionalParam);
+    return 0;
 }
 ```
 
@@ -95,8 +95,8 @@ Option could be declared as "flag" if it has `bool` type in declaration:
 ```csharp
 int Flag(bool myFlag)
 {
-  Console.WriteLine(myFlag ? "Flag is set" : "Flag is not set");
-  return 0;
+    Console.WriteLine(myFlag ? "Flag is set" : "Flag is not set");
+    return 0;
 }
 ```
 
@@ -120,8 +120,8 @@ You can get the number of times this flag has been set in command line with foll
 [Alias("v")]
 int Flag(OptionCount verbosityLevel)
 {
-  Console.WriteLine("Verbosity level: " + verbosityLevel);
-  return 0;
+    Console.WriteLine("Verbosity level: " + verbosityLevel);
+    return 0;
 }
 ```
 
@@ -136,8 +136,8 @@ Any values not captured by options and not stolen by a positional binding end up
 ```csharp
 int MyMethod(params string[] values)
 {
-  Console.WriteLine("Values are: " + string.Join(", ", values));
-  return 0;
+    Console.WriteLine("Values are: " + string.Join(", ", values));
+    return 0;
 }
 ```
 
@@ -153,24 +153,24 @@ If you require services from your `IServiceProvider` within an verb method, then
 ```csharp
 int AddAccount([FromService] IAccountService accountService, string name /* ... */)
 {
-// ...
+    // ...
 }
 ```
 * Or use the constructor of the verb's class to pass services that will be resolved from the configured `IServiceProvider`.
 ```csharp
 class AccountsApi
 {
-  private readonly IAccountService accountService;
+    private readonly IAccountService accountService;
 
-  public AccountsApi(IAccountService accountService) // your IServiceProvider should support constructor parameter injection
-  {
-    this.accountService = accountService;
-  }
+    public AccountsApi(IAccountService accountService) // your IServiceProvider should support constructor parameter injection
+    {
+        this.accountService = accountService;
+    }
 
-  int AddAccount(string name /* ... */)
-  {
-  // ...
-  }
+    int AddAccount(string name /* ... */)
+    {
+        // ...
+    }
 }
 ```
 # Cancellation
@@ -178,21 +178,21 @@ While running `CommandLine` monitors the attempt to stop or interrupt the applic
 ```csharp
 Task<int> LongTask(CancellationToken cancellation)
 {
-// ...
+    // ...
 }
 ```
 
 # Verb execution context
-You can access the execution context of the verb by specifying a special parameter:
+You can access the execution context of the verb by declaring a special parameter:
 ```csharp
 int MyAwareTask(VerbExecutionContext context)
 {
-  // context.VerbSetBuilder
-  // context.Verb
-  // context.Arguments
-  // context.ServiceProvider
-  // context.Configuration
-  // context.Properties
+    // context.VerbSetBuilder
+    // context.Verb
+    // context.Arguments
+    // context.ServiceProvider
+    // context.Configuration
+    // context.Properties
 }
 ```
 
