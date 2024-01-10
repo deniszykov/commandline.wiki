@@ -147,7 +147,7 @@ myapp.exe MYMETHOD First Second Third
 ```
 
 # Service resolution and DI
-If you require services from your `IServiceProvider` within an executable method, then you have two options:
+If you require services from your `IServiceProvider` within an verb method, then you have two options:
 
 * Declare a parameter with the required type of service and apply `[FromService]` attribute to it.
 ```csharp
@@ -156,7 +156,7 @@ int AddAccount([FromService] IAccountService accountService, string name /* ... 
 // ...
 }
 ```
-* Use a non-static method and it will be called on an instance of the class that will be resolved from configured `IServiceProvider`. 
+* Or use the constructor of the verb's class to pass services that will be resolved from the configured `IServiceProvider`.
 ```csharp
 class AccountsApi
 {
