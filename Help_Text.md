@@ -7,18 +7,19 @@ The following application will be used for demonstration:
 [Description("This test application. Type /? for help.")]
 public class Program
 {
-  private static int Main(string[] arguments)
-  {
-    /* ... */
-  }
+    private static int Main(string[] arguments)
+    {
+        /* ... */
+    }
 
-  [Description("Says hello to specified 'name'.")]
-  public static int Hello(
-    [Description("Name to greet.")]
-    string name)
-  {
-    /* ... */
-  }
+    [Description("Says hello to specified 'name'.")]
+    public static int Hello(
+        [Description("Name to greet.")]
+        string name
+    )
+    {
+        /* ... */
+    }
 }
 ```
 
