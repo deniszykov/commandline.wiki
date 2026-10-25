@@ -29,7 +29,7 @@ int Main(string[] arguments)
 | `DefaultVerbName` | `null` | Verb to run when none is specified on the command line. |
 | `OutputHelpOnFailure` | `true` | Print an error and help when binding fails. When `false`, a `CommandLineException` is passed to the [exception handler](#Error-handling) instead. |
 | `OutputDetailedErrors` | `false` | Print the full error message when binding fails. |
-| `OutputSubVerbHelpTitle` | `false` | Print the [description](Help_Text#Customization) of the sub-verb class in the sub-verb list. Set it on the [sub-verb builder](Help_Text#Sub-verb-help). |
+| `OutputSubVerbHelpTitle` | `false` | Print the [description](Help_Text#Customization) of the sub-verb class in the [sub-verb list](Help_Text#Sub-verb-help). |
 | `FailureExitCode` | `1` | Exit code when binding fails (unknown verb, invalid or unknown options, no verb specified). |
 | `HelpExitCode` | `2` | Exit code when help is requested. |
 | `UnhandledExceptionHandler` | `null` | Called for exceptions thrown by a verb. See [Error handling](#Error-handling). |

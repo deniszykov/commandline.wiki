@@ -26,7 +26,11 @@ internal class Program
 }
 ```
 
-Always pass `args` to `ConfigureCommandLineHost`. The overload without arguments takes `Environment.GetCommandLineArgs()`, which starts with the executable path.
+`args` could be omitted, then the process command line arguments are used:
+```csharp
+.ConfigureCommandLineHost(builder => builder.Use<Program>())
+```
+Before version 2.2.1 this overload took the executable path as a verb name, so pass `args` explicitly on older versions.
 
 # Exit code
 The verb runs as a hosted service. When it completes, its return value is written to `Environment.ExitCode` and the host is stopped, so `await host.RunAsync()` ends with the verb's exit code. If the verb throws, `Environment.ExitCode` is set to `CommandLine.DOT_NET_EXCEPTION_EXIT_CODE`.

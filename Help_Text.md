@@ -58,7 +58,7 @@ Help is displayed for [nested verbs](Sub_Verbs) as well. Put the help option aft
 >myfinance Account /?             # list of 'Account' sub-verbs
 >myfinance Account ShowBalance /? # help for one sub-verb
 ```
-In the sub-verb list, the description of the sub-verb class is not shown by default. Set `CommandLineConfiguration.OutputSubVerbHelpTitle` to `true` on the sub-verb builder to show it:
+In the sub-verb list, the description of the sub-verb class is not shown by default. Set `CommandLineConfiguration.OutputSubVerbHelpTitle` to `true` to show it. Sub-verbs inherit this setting, so it could be set once on the root builder or in `appsettings.json`, or on a sub-verb builder for that sub-verb set only (before version 2.2.1 only the latter worked):
 ```csharp
 public static int Account(ICommandLineBuilder subVerbBuilder) =>
   subVerbBuilder

@@ -8,6 +8,8 @@ This library uses reflection to get a list of available verbs. Each method with 
  - Have return type of `int` or `Task<int>`
  - Be non-generic method
  - Be non-special method (not a property getter, operator etc.)
+
+Before version 2.2.1, generic methods, property getters and operators returning `int` were also discovered as verbs. Mark them with `[NonVerb]` on older versions.
  - Have no `NonVerbAttribute` attribute on it
 
 Both static and instance methods are verbs, **whatever their visibility**: `private` and `internal` methods are discovered too. Mark helper methods returning `int` with `[NonVerb]` to exclude them:
