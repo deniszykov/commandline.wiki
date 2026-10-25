@@ -31,4 +31,24 @@ public static Task<int> Report(ICommandLineBuilder subVerbBuilder, CancellationT
     .RunAsync(cancellationToken);
 }
 ```
-Where _AccountApi_ is class with list of sub-verbs of `Account` verb. 
+Where _AccountApi_ is class with list of sub-verbs of `Account` verb.
+
+Sub-verbs could be nested to any depth: a sub-verb class could declare its own `ICommandLineBuilder` verbs.
+
+# Configuration and services
+
+The sub-verb builder inherits the parent's `CommandLineConfiguration`, `IServiceProvider` and properties. Calling `Configure()` on it changes the configuration for this sub-verb set only:
+```csharp
+public static int Account(ICommandLineBuilder subVerbBuilder)
+{
+  return subVerbBuilder
+    .Configure(config => config.FailOnUnknownOptions = true)
+    .Use<AccountApi>()
+    .Run();
+}
+```
+A verb with sub-verbs is not checked for [unknown options](Configuration#Unknown-options), only its sub-verbs are.
+
+# Help
+
+See [Sub-verb help](Help_Text#Sub-verb-help).

@@ -7,12 +7,39 @@ This library uses reflection to get a list of available verbs. Each method with 
 
  - Have return type of `int` or `Task<int>`
  - Be non-generic method
- - Be non-special method
+ - Be non-special method (not a property getter, operator etc.)
  - Have no `NonVerbAttribute` attribute on it
 
-By default, name matching is case-insensitive.  
+Both static and instance methods are verbs, **whatever their visibility**: `private` and `internal` methods are discovered too. Mark helper methods returning `int` with `[NonVerb]` to exclude them:
+```csharp
+[NonVerb]
+private static int ParseLevel(string text) { /* ... */ }
+```
+
+For an instance method, the class is resolved from the configured [`IServiceProvider`](#Service-resolution-and-DI) or, if it is not registered, created with its parameterless constructor.
+
+By default, name matching is case-insensitive. The verb name is the method name, use `NameAttribute` to change it:
+```csharp
+[Name("say-hi")]
+public static int Hello(string name) { /* ... */ }
+```
+```console
+myapp say-hi --name Jake
+#>Hello Jake!
+```
 
 For each command line invocation, the best matching method is selected so that method overloads are supported.  
+
+## Multiple verb classes
+Verbs could be collected from several classes by calling `Use()` more than once:
+```csharp
+CommandLine
+  .CreateFromArguments(arguments)
+  .Use<FileVerbs>()
+  .Use<NetworkVerbs>() // verbs from both classes are available
+  .Run();
+```
+Besides `Use<T>()`, there are `Use(Type)` and `Use(Func<IVerbSetBuilder>)`. The last one lets you build a `VerbSet` yourself, for example from a list of `Verb` objects.
 
 # Options binding
 
@@ -36,6 +63,15 @@ By default, name matching is case-insensitive:
 ```console
 myapp hello --NAME Jake
 #>Hello Jake!
+```
+
+Option name is the parameter name. Use `NameAttribute` on a parameter to change it and `AliasAttribute` to add a [short name](Syntax#Aliases):
+```csharp
+int Hello([Name("who"), Alias("w")] string name) { /* ... */ }
+```
+```console
+myapp HELLO --who Jake
+myapp HELLO -w Jake
 ```
 
 Required options could be bound by position:
@@ -110,6 +146,9 @@ myapp.exe FLAG --myFlag true
 myapp.exe FLAG
 #>Flag is not set
 
+myapp.exe FLAG --myFlag false
+#>Flag is not set
+
 myapp.exe FLAG false
 #>Flag is not set
 ```
@@ -117,8 +156,7 @@ myapp.exe FLAG false
 You can get the number of times this flag has been set in command line with following code:
 
 ```csharp
-[Alias("v")]
-int Flag(OptionCount verbosityLevel)
+int Flag([Alias("v")] OptionCount verbosityLevel)
 {
     Console.WriteLine("Verbosity level: " + verbosityLevel);
     return 0;
@@ -181,6 +219,10 @@ Task<int> LongTask(CancellationToken cancellation)
     // ...
 }
 ```
+The token is cancelled when:
+* the token passed to `RunAsync(cancellationToken)` is cancelled (in [.NET Generic Host](NET_Core_Hosting), when the host stops);
+* `Ctrl+C` is pressed and `CommandLineConfiguration.HookConsoleCancelKeyPress` is `true`;
+* the `InterruptToken` of a custom [`IConsole`](Extensibility#Console) is cancelled.
 
 # Verb execution context
 You can access the execution context of the verb by declaring a special parameter:
@@ -201,9 +243,9 @@ The following types are automatically bound and do not require additional config
 * Primitive types (int, byte, char ...)
 * BCL types (String, DateTime, Decimal)
 * Nullable types
-* Enum types, including flags
+* Enum types, including flags. Names are matched case-insensitively (`--color green` binds `Color.Green`)
 * Types with [TypeConverterAttribute](https://msdn.microsoft.com/en-us/library/system.componentmodel.typeconverterattribute(v=vs.110).aspx) (Point, Guid, Version, TimeSpan ...)
 * Types with Parse(string value) method (IpAddress, Guid ...)
 * Types with explicit/implicit conversion from string
 
-If you need to provide custom type conversion, then specify your `ITypeConversionProvider` service when configuring `CommandLine`. 
+If you need to provide custom type conversion, then specify your `ITypeConversionProvider` service when configuring `CommandLine`. See [Extensibility](Extensibility#Type-conversion). 

@@ -13,7 +13,7 @@ myapp <VERB> [<VERB> ...] [--|-<OPTION> [<OPTION_VALUE>] ...] [--] [<VALUE> ...]
 
 A verb is a token that corresponds to an action that the app will perform. The simplest command line applications have only a one command. In this case verb token could be omitted by specifying a `CommandLineConfiguration.DefaultVerbName` when configuring the `CommandLine`. 
 
-Verb or verbs must come before variants and meanings like this:
+Verb or verbs must come before options and values like this:
 ```console
 > myapp compress -f -x c:/myfile.txt
         ^------^
@@ -30,7 +30,7 @@ Several verbs can follow each other to achieve more complex APIs:
            SUB-VERB
 
 ```
-[More about sub-verbs](../Sub_Verbs)
+[More about sub-verbs](Sub_Verbs)
 
 # Options
 
@@ -60,19 +60,19 @@ In both POSIX and Windows command lines, it's common for some options to have sh
 > myapp -v
 ```
 
-Short named options could be composed together without delimiter. Last one option also could have value like this:
+Short named options could be composed together without delimiter. The last one could also have a value like this:
 
 ```console
 > myapp /?
     -v, --verbose          Show verbose output 
-    -d, --debug            nable debug mode
+    -d, --debug            Enable debug mode
     -w, --warning-level    Set warning level
 
 > myapp -dvw
 > myapp -dvw=123
 ```
 
-Use `AliasAttribute` on method's parameter to declare alias.
+Use `AliasAttribute` on method's parameter to declare alias. Short names are case-sensitive by default, see `ShortOptionNameMatchingMode` in [Configuration](Configuration#Settings-reference).
 
 ## Delimiters
 
@@ -86,7 +86,7 @@ In addition to a space delimiting an option from its argument, `=` is also could
 
 # Values
 
-A value is an additional tokens after options. They can be any arbitrary string:
+Values are additional tokens after options. They can be any arbitrary string:
 
 ```console
 > myapp --integer-option 123 c:/myfile.txt d:/myfile.txt
